@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Kayıp Sahne</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+height:100vh;
+background:#050505;
+overflow:hidden;
+display:flex;
+align-items:center;
+justify-content:center;
+font-family:Georgia,serif;
+color:#fff;
+}
+
+
+/* Film efekti */
+
+body:after{
+content:"";
+position:absolute;
+inset:0;
+background:repeating-linear-gradient(
+0deg,
+rgba(255,255,255,.03),
+rgba(255,255,255,.03) 1px,
+transparent 1px,
+transparent 4px
+);
+pointer-events:none;
+}
+
+
+
+/* ışık */
+
+.isik{
+
+position:absolute;
+width:700px;
+height:700px;
+background:radial-gradient(circle,
+rgba(255,220,140,.45),
+transparent 65%);
+
+opacity:0;
+animation:isik 4s forwards;
+
+}
+
+
+@keyframes isik{
+
+to{
+opacity:1;
+}
+
+}
+
+
+
+/* Perdeler */
+
+.perde{
+
+position:absolute;
+top:0;
+width:50%;
+height:100%;
+z-index:5;
+
+background:
+linear-gradient(
+90deg,
+#3a0000,
+#990000,
+#520000,
+#b30000,
+#3a0000
+);
+
+box-shadow:
+inset 0 0 80px black;
+
+transition:4s cubic-bezier(.7,0,.3,1);
+
+}
+
+
+
+.sol{
+left:0;
+}
+
+
+.sag{
+right:0;
+}
+
+
+
+.sol.ac{
+transform:translateX(-100%);
+}
+
+
+.sag.ac{
+transform:translateX(100%);
+}
+
+
+
+/* perde kıvrımları */
+
+.perde:before{
+
+content:"";
+position:absolute;
+inset:0;
+
+background:
+repeating-linear-gradient(
+90deg,
+rgba(255,255,255,.08),
+transparent 40px,
+rgba(0,0,0,.3) 80px
+);
+
+}
+
+
+
+/* Tozlar */
+
+
+.toz{
+
+position:absolute;
+width:4px;
+height:4px;
+background:#fff;
+border-radius:50%;
+opacity:.5;
+
+animation:uc 8s infinite;
+
+}
+
+
+@keyframes uc{
+
+from{
+transform:translateY(100vh);
+}
+
+to{
+transform:translateY(-20vh);
+}
+
+}
+
+
+
+/* Yazı */
+
+#mesaj{
+
+max-width:750px;
+text-align:center;
+font-size:27px;
+line-height:1.8;
+z-index:2;
+
+opacity:0;
+
+text-shadow:
+0 0 15px black;
+
+}
+
+
+
+.goster{
+
+animation:
+ortaya 3s forwards;
+
+}
+
+
+
+@keyframes ortaya{
+
+from{
+opacity:0;
+filter:blur(10px);
+transform:scale(.9);
+}
+
+to{
+opacity:1;
+filter:blur(0);
+transform:scale(1);
+}
+
+}
+
+
+
+
+#baslangic{
+
+position:absolute;
+z-index:10;
+font-size:24px;
+opacity:1;
+transition:2s;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="isik"></div>
+
+
+<div id="baslangic">
+Sessizlik...
+</div>
+
+
+<div class="perde sol"></div>
+<div class="perde sag"></div>
+
+
+<div id="mesaj"></div>
+
+
+
+<script>
+
+
+// toz efekti
+
+for(let i=0;i<70;i++){
+
+let t=document.createElement("div");
+
+t.className="toz";
+
+t.style.left=Math.random()*100+"%";
+t.style.animationDelay=Math.random()*8+"s";
+
+document.body.appendChild(t);
+
+}
+
+
+
+let yazi=
+`Bir sonraki anahtar,
+duvarı olmayan bir sinema salonunda saklı!
+
+Koltukları yok...
+ama bir gece iki kişi orada bir hikaye izledi.
+
+O salonda seni bekliyor.`;
+
+
+
+setTimeout(()=>{
+
+
+document.getElementById("baslangic").style.opacity="0";
+
+
+document.querySelector(".sol").classList.add("ac");
+document.querySelector(".sag").classList.add("ac");
+
+
+
+setTimeout(()=>{
+
+
+let m=document.getElementById("mesaj");
+
+m.classList.add("goster");
+
+
+let i=0;
+
+
+function yaz(){
+
+if(i<yazi.length){
+
+m.innerHTML+=yazi[i]=="\n"?"<br>":yazi[i];
+
+i++;
+
+setTimeout(yaz,55);
+
+}
+
+}
+
+yaz();
+
+
+
+},3000);
+
+
+
+},2000);
+
+
+
+</script>
+
+
+</body>
+</html>
